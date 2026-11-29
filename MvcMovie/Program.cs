@@ -10,6 +10,12 @@ builder.Services.AddDbContext<MvcMovie.Models.FredHireABoatContext>(options =>
         Environment.GetEnvironmentVariable("MYSQL_CONNECTION_STRING")
         ?? builder.Configuration.GetConnectionString("FredHireABoat");
 
+    if (string.IsNullOrWhiteSpace(connectionString))
+    {
+        throw new InvalidOperationException(
+            "Configure MYSQL_CONNECTION_STRING or ConnectionStrings:FredHireABoat in user-secrets.");
+    }
+
     options.UseMySql(
         connectionString,
         ServerVersion.Parse("10.4.32-mariadb"),
