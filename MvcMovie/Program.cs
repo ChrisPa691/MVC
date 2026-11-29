@@ -1,7 +1,20 @@
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<MvcMovie.Models.FredHireABoatContext>(options =>
+{
+    var connectionString =
+        Environment.GetEnvironmentVariable("MYSQL_CONNECTION_STRING")
+        ?? builder.Configuration.GetConnectionString("FredHireABoat");
+
+    options.UseMySql(
+        connectionString,
+        ServerVersion.Parse("10.4.32-mariadb"),
+        mysqlOptions => mysqlOptions.EnableRetryOnFailure());
+});
 
 var app = builder.Build();
 
